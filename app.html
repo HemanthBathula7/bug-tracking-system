@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bug Tracking System</title>
+<style>
+    *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#4f46e5,#7c3aed,#06b6d4);
+    padding:30px;
+}
+
+.container{
+    width:100%;
+    max-width:520px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(15px);
+    -webkit-backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:20px;
+    padding:35px;
+    box-shadow:0 20px 40px rgba(0,0,0,.25);
+}
+
+h1{
+    text-align:center;
+    color:#fff;
+    margin-bottom:30px;
+    font-size:32px;
+    font-weight:700;
+}
+
+input,
+select{
+    width:100%;
+    padding:14px 16px;
+    margin-bottom:18px;
+    border:none;
+    border-radius:12px;
+    outline:none;
+    font-size:16px;
+    background:rgba(255,255,255,.95);
+    transition:.3s;
+}
+
+input:focus,
+select:focus{
+    transform:translateY(-2px);
+    box-shadow:0 0 0 4px rgba(255,255,255,.3);
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:#2563eb;
+    color:#fff;
+    font-size:17px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+    margin-bottom:18px;
+}
+
+button:hover{
+    background:#1d4ed8;
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(37,99,235,.35);
+}
+
+button:active{
+    transform:scale(.98);
+}
+
+a{
+    display:block;
+    text-align:center;
+    text-decoration:none;
+    background:rgba(255,255,255,.18);
+    color:#fff;
+    padding:14px;
+    border-radius:12px;
+    margin:12px 0;
+    transition:.3s;
+    font-weight:600;
+}
+
+a:hover{
+    background:rgba(255,255,255,.28);
+    transform:translateY(-2px);
+}
+
+hr{
+    border:none;
+    height:1px;
+    background:rgba(255,255,255,.25);
+    margin:25px 0;
+}
+
+::placeholder{
+    color:#666;
+}
+
+@media(max-width:600px){
+
+.container{
+    padding:25px;
+}
+
+h1{
+    font-size:26px;
+}
+
+button,
+input,
+select{
+    font-size:15px;
+}
+
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>Bug Tracking System</h1>
+
+<input type="text" id="title" placeholder="Bug Title">
+
+<select id="priority">
+<option>Low</option>
+<option>Medium</option>
+<option>High</option>
+<option>Critical</option>
+</select>
+
+<input type="text" id="reporter" placeholder="Reporter">
+
+<button onclick="addBug()">Add Bug</button>
+
+<hr>
+
+<a href="/bugs" target="_blank">📋 View All Bugs</a>
+
+<a href="/system" target="_blank">💻 System Information</a>
+
+<hr>
+
+<input type="text" id="updateId" placeholder="Bug ID">
+
+<input type="text" id="status" placeholder="New Status">
+
+<button onclick="updateBug()">Update Bug</button>
+
+<hr>
+
+<input type="text" id="deleteId" placeholder="Bug ID">
+
+<button onclick="deleteBug()">Delete Bug</button>
+
+</div>
+
+<script>
+
+function addBug(){
+
+const title=document.getElementById("title").value;
+const priority=document.getElementById("priority").value;
+const reporter=document.getElementById("reporter").value;
+
+window.location.href=
+`/addBug?title=${title}&priority=${priority}&reporter=${reporter}`;
+
+}
+
+function updateBug(){
+
+const id=document.getElementById("updateId").value;
+const status=document.getElementById("status").value;
+
+window.location.href=
+`/updateBug?id=${id}&status=${status}`;
+
+}
+
+function deleteBug(){
+
+const id=document.getElementById("deleteId").value;
+
+window.location.href=
+`/deleteBug?id=${id}`;
+
+}
+
+</script>
+
+</body>
+</html>
